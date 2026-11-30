@@ -30,6 +30,12 @@ export const AllLoginSchema = zodObjectSchema({
   ...loginSchema.shape,
 })
 
+export const ForgotPasswordSchema = zodObjectSchema({
+  email: emailSchema(),
+})
+
 export const loginSteps = [companyUrlSchema, loginSchema]
 
 export type AllLoginSchemaType = z.infer<typeof AllLoginSchema>
+
+export type ForgotPasswordSchemaType = z.infer<typeof ForgotPasswordSchema>

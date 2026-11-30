@@ -15,7 +15,7 @@
     "check": "prettier --check .",
     "vitest": "vitest run",
     "vitest:watch": "vitest",
-    "prepare": "husky",
+    "prepare": "node -e \"if (process.env.HUSKY !== '0') require('child_process').execSync('husky', { stdio: 'inherit' })\"",
     "typecheck": "tsc --noEmit --pretty"
   },
   "dependencies": {

@@ -6,6 +6,10 @@ export const loginFormInitials = {
   password: '',
 }
 
+export const forgotPasswordFormInitials = {
+  email: '',
+}
+
 export const createBranchInitials = {
   branch_name: '',
   branch_type_id: 0,

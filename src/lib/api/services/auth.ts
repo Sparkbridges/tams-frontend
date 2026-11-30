@@ -33,3 +33,16 @@ export const useLogout = () => {
     mutationFn: authClient.logout,
   })
 }
+
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationFn: authClient.forgotPassword,
+    onSuccess: (data) => {
+      notifications.show({
+        color: 'green',
+        title: 'Password Reset Email Sent',
+        message: data.message || 'Please check your email for the reset link.',
+      })
+    },
+  })
+}

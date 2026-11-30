@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { loginSteps } from '../utils'
-import type { AllLoginSchemaType } from '../utils'
-import { authClient, useLogin, useLogout, useVerifyCompanyUrl } from '../api'
+import type { AllLoginSchemaType, ForgotPasswordSchemaType } from '../utils'
+import {
+  authClient,
+  useForgotPassword,
+  useLogin,
+  useLogout,
+  useVerifyCompanyUrl,
+} from '../api'
 import { useTamsStore } from '../store'
 import { notifications } from '@mantine/notifications'
 import type { AxiosError } from 'axios'
@@ -31,6 +37,8 @@ const useAuth = () => {
 
   const { mutateAsync: loginAsync, isPending: loginLoading } = useLogin()
   const { mutateAsync: logoutAsync, isPending: logoutLoading } = useLogout()
+  const { mutateAsync: forgotPasswordAsync, isPending: forgotPasswordLoading } =
+    useForgotPassword()
 
   const handleNext = () => {
     setActive((current) => (current < stepsCount ? current + 1 : current))
@@ -81,24 +89,7 @@ const useAuth = () => {
         })
       }
     } catch (error) {
-      const axiosError = error as AxiosError & {
-        response?: {
-          data?: {
-            message?: string
-            error?: string
-          }
-        }
-      }
-
-      notifications.show({
-        title: 'Login Failed',
-        message:
-          axiosError.response?.data?.message ||
-          axiosError.response?.data?.error ||
-          axiosError.message ||
-          'Unable to login at the moment',
-        color: 'red',
-      })
+      console.error(error)
     }
   }
 
@@ -126,6 +117,15 @@ const useAuth = () => {
     }
   }
 
+  const handleForgotPassword = async (values: ForgotPasswordSchemaType) => {
+    try {
+      await forgotPasswordAsync(values)
+      setActive((prev) => prev + 1)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   return {
     active,
     setActive,
@@ -134,9 +134,14 @@ const useAuth = () => {
     stepsCount,
     verifyCompanyUrlAsync,
     currentSchema: loginSteps[active - 1],
-    loading: verifyCompanyUrlLoading || loginLoading || logoutLoading,
+    loading:
+      verifyCompanyUrlLoading ||
+      loginLoading ||
+      logoutLoading ||
+      forgotPasswordLoading,
     handleLogin,
     handleLogout,
+    handleForgotPassword,
   }
 }
 
