@@ -1,14 +1,28 @@
 import { Client } from '#/lib/config'
 import type {
+  TPostApiResponse,
   TGetUserResponse,
   TLoginPayload,
   TLoginResponse,
   TLogoutResponse,
   TVerifyCompanyUrlResponse,
 } from '#/lib/types'
+import type { ForgotPasswordSchemaType } from '#/lib/utils'
 import { ENDPOINTS } from './endpoints'
 
 const authClient = {
+  /**
+   * Description - send forgot password email.
+   * @param {ForgotPasswordSchemaType} payload - The forgot password payload.
+   * @returns Data fetched from `/auth/forgot-password`, or an error if the API call fails.
+   * @throws {Error} If the request fails.
+   */
+  forgotPassword: async (payload: ForgotPasswordSchemaType) => {
+    return await Client.post<TPostApiResponse<{ message: string }>>(
+      ENDPOINTS.forgotPassword,
+      payload,
+    )
+  },
   /**
    * Description - verify company url.
    * @param {string} payload.company_id - company ID (company url without the domain).
