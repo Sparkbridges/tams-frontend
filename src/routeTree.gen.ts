@@ -17,6 +17,7 @@ import { Route as onboardingChangePasswordFirstSigninRouteImport } from './route
 import { Route as onboardingGetStartedRouteImport } from './routes/(onboarding)/get-started'
 import { Route as AdminDashboardIndexRouteImport } from './routes/admin-dashboard/index'
 import { Route as EssIndexRouteImport } from './routes/ess/index'
+import { Route as authPathlessLayoutForgotPasswordRouteImport } from './routes/(auth)/_pathlessLayout/forgot-password'
 import { Route as authPathlessLayoutLoginRouteImport } from './routes/(auth)/_pathlessLayout/login'
 import { Route as AdminDashboardAttendanceIndexRouteImport } from './routes/admin-dashboard/attendance/index'
 import { Route as AdminDashboardAttendanceAttendanceReportsRouteImport } from './routes/admin-dashboard/attendance/attendance-reports'
@@ -148,6 +149,12 @@ const EssIndexRoute = EssIndexRouteImport.update({
   path: '/',
   getParentRoute: () => EssRouteRoute,
 } as any)
+const authPathlessLayoutForgotPasswordRoute =
+  authPathlessLayoutForgotPasswordRouteImport.update({
+    id: '/forgot-password',
+    path: '/forgot-password',
+    getParentRoute: () => authPathlessLayoutRouteRoute,
+  } as any)
 const authPathlessLayoutLoginRoute = authPathlessLayoutLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -717,6 +724,7 @@ export interface FileRoutesByFullPath {
   '/get-started': typeof onboardingGetStartedRoute
   '/admin-dashboard/': typeof AdminDashboardIndexRoute
   '/ess/': typeof EssIndexRoute
+  '/forgot-password': typeof authPathlessLayoutForgotPasswordRoute
   '/login': typeof authPathlessLayoutLoginRoute
   '/admin-dashboard/attendance/attendance-reports': typeof AdminDashboardAttendanceAttendanceReportsRoute
   '/admin-dashboard/attendance/scheduler': typeof AdminDashboardAttendanceSchedulerRoute
@@ -814,6 +822,7 @@ export interface FileRoutesByTo {
   '/get-started': typeof onboardingGetStartedRoute
   '/admin-dashboard': typeof AdminDashboardIndexRoute
   '/ess': typeof EssIndexRoute
+  '/forgot-password': typeof authPathlessLayoutForgotPasswordRoute
   '/login': typeof authPathlessLayoutLoginRoute
   '/admin-dashboard/attendance/attendance-reports': typeof AdminDashboardAttendanceAttendanceReportsRoute
   '/admin-dashboard/attendance/scheduler': typeof AdminDashboardAttendanceSchedulerRoute
@@ -904,6 +913,7 @@ export interface FileRoutesById {
   '/(onboarding)/get-started': typeof onboardingGetStartedRoute
   '/admin-dashboard/': typeof AdminDashboardIndexRoute
   '/ess/': typeof EssIndexRoute
+  '/(auth)/_pathlessLayout/forgot-password': typeof authPathlessLayoutForgotPasswordRoute
   '/(auth)/_pathlessLayout/login': typeof authPathlessLayoutLoginRoute
   '/admin-dashboard/attendance/attendance-reports': typeof AdminDashboardAttendanceAttendanceReportsRoute
   '/admin-dashboard/attendance/scheduler': typeof AdminDashboardAttendanceSchedulerRoute
@@ -1005,6 +1015,7 @@ export interface FileRouteTypes {
     | '/get-started'
     | '/admin-dashboard/'
     | '/ess/'
+    | '/forgot-password'
     | '/login'
     | '/admin-dashboard/attendance/attendance-reports'
     | '/admin-dashboard/attendance/scheduler'
@@ -1102,6 +1113,7 @@ export interface FileRouteTypes {
     | '/get-started'
     | '/admin-dashboard'
     | '/ess'
+    | '/forgot-password'
     | '/login'
     | '/admin-dashboard/attendance/attendance-reports'
     | '/admin-dashboard/attendance/scheduler'
@@ -1191,6 +1203,7 @@ export interface FileRouteTypes {
     | '/(onboarding)/get-started'
     | '/admin-dashboard/'
     | '/ess/'
+    | '/(auth)/_pathlessLayout/forgot-password'
     | '/(auth)/_pathlessLayout/login'
     | '/admin-dashboard/attendance/attendance-reports'
     | '/admin-dashboard/attendance/scheduler'
@@ -1349,6 +1362,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ess/'
       preLoaderRoute: typeof EssIndexRouteImport
       parentRoute: typeof EssRouteRoute
+    }
+    '/(auth)/_pathlessLayout/forgot-password': {
+      id: '/(auth)/_pathlessLayout/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof authPathlessLayoutForgotPasswordRouteImport
+      parentRoute: typeof authPathlessLayoutRouteRoute
     }
     '/(auth)/_pathlessLayout/login': {
       id: '/(auth)/_pathlessLayout/login'
@@ -2395,11 +2415,14 @@ const EssRouteRouteWithChildren = EssRouteRoute._addFileChildren(
 )
 
 interface authPathlessLayoutRouteRouteChildren {
+  authPathlessLayoutForgotPasswordRoute: typeof authPathlessLayoutForgotPasswordRoute
   authPathlessLayoutLoginRoute: typeof authPathlessLayoutLoginRoute
 }
 
 const authPathlessLayoutRouteRouteChildren: authPathlessLayoutRouteRouteChildren =
   {
+    authPathlessLayoutForgotPasswordRoute:
+      authPathlessLayoutForgotPasswordRoute,
     authPathlessLayoutLoginRoute: authPathlessLayoutLoginRoute,
   }
 

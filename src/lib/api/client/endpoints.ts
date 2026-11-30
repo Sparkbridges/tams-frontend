@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   login: '/auth/login',
   logout: '/auth/logout',
   getUser: '/user',
+  forgotPassword: '/auth/forgot-password',
 
   // dashboard routes
   fetchEmployeeHomeDetails: '/home/admin',

@@ -14,3 +14,4 @@ export { default as CreateEditFeedbackSurveyForm } from './CreateEditFeedbackSur
 export { default as CreateEditAppraisalGroupForm } from './CreateEditAppraisalGroupForm'
 export { default as CreateEditTalentRequisitionForm } from './CreateEditTalentRequisitionForm'
 export { default as CreateEditJobPostingForm } from './CreateEditJobPostingForm'
+export { default as TForgotPasswordForm } from './TForgotPasswordForm'

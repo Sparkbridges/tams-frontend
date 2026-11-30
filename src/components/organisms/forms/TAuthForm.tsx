@@ -12,6 +12,7 @@ import { validateStepForms } from '#/lib/utils/helpers/helpers'
 import { Paper, Stepper } from '@mantine/core'
 import { notifications } from '@mantine/notifications'
 import { ArrowLeftIcon } from '@phosphor-icons/react'
+import { Link } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
 const TAuthForm = () => {
@@ -151,9 +152,9 @@ const TAuthForm = () => {
             >
               Back
             </TamsButton>
-            <TamsButton type="button" variant="transparent" size="sm">
+            <Link className="text-sm text-primary" to="/forgot-password">
               Forgot password?
-            </TamsButton>
+            </Link>
           </div>
         )}
       </form>
